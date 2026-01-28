@@ -1,0 +1,37 @@
+html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random Audio Player</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #play-button { padding: 20px; font-size: 1.5rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <button id="play-button">Play Random Sound</button>
+
+    <script>
+        // List your audio filenames here
+        const audioFiles = [
+            'what-ask.mp3',
+            'ving-now-yeah.mp3',
+            'very-now.mp3'
+            'tonight.mp3'
+            'told-lies.mp3'
+        ];
+
+        const button = document.getElementById('play-button');
+
+        button.addEventListener('click', () => {
+            // Pick a random audio file from the list
+            const randomFile = audioFiles[Math.floor(Math.random() * audioFiles.length)];
+
+            // Play the audio
+            const audio = new Audio(randomFile);
+            audio.play();
+        });
+    </script>
+</body>
+</html>
